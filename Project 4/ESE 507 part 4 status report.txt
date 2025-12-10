@@ -1,0 +1,9 @@
+﻿Team: Kanad Panini Telang and Eoghain Gray
+
+
+The team did not have a lot of issues while working on this design. 2 predominant issues that we had were related to the buffering of valid input for the MAC unit and the clear accumulate and fifo write enable signals. These issues were immediately visible on the waveforms and therefore, the signals were moved form inside of the always comb block to always ff blocks so that for valid input, as it was being pulled to a logic high one clock cycle early and pulled down to a logic low one cycle early, using an always comb block and making the values of valid input depend on present state and k fixed that issue. It was also observed that both fifo write enable signal and the clear accumulate signal would be triggered due to similar conditions and both signals were buffered improperly which is why we ended up writing X values and as a result of that the errors cascaded. The fifo write enable signal and the clear accumulate were then moved from the combinational block to a separate always ff block and the signals were buffered accordingly to resolve all our issues. During synthesis, some latches were observed and all these latches were resolved by setting default values for the signals that had implied latches. The clock periods and the corresponding frequencies for different input parameters are given below 
+
+
+12, 36,6,11,8: 1.1ns period; freq: 909MHz
+18, 48,6,11,8: 1.33ns period; freq: 751MHz
+24, 64, 17,15,20: 1.6ns period; freq: 625MHz

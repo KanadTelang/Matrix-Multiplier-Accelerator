@@ -1,0 +1,23 @@
+﻿ESE507 Project 1 Status Report
+Team: Eoghain Gray and Kanad Panini Telang
+
+
+Task1 : Non Pipelined MAC
+
+
+Upon initially writing the code for the non pipelined MAC, there was an issue of assigning our output signal with both a blocking and a nonblocking assignment in the same always_comb block. The simple solution to this problem was ensuring that all assignments within the same block were of the same type, and for always_comb we used blocking assignments. When using nonblocking assignments, we could not ensure that all intermediary values were updated in the correct order, leading to some combinations failing while using the provided testbench. 
+
+
+After these changes were made, and we used blocking assignments for the always_comb block and non-blocking assignments in the always_ff block, we had no issues while compiling code, testing it and synthesizing the designs for different parameters. 
+
+
+Task 2 : Pipelined MAC
+
+
+With the addition of a new register between the multiplier and accumulator with saturation, and a new flip flop for the enable signal for the accumulator we had a bit of uncertainty as to whether to implement the reset signals in both registers and the flip flop. In our initial attempt we had every register and flip flop reset to a zero when the signal reset was asserted. When we compiled and tested the code, we ended up with a lot of errors. We realized that, resetting every register in the design would essentially be changing the functionality of the MAC unit as that would mean that the functionality isn’t preserved when compared to the first non pipelined design where, if the reset was asserted the multiplication wasn’t affected. As a result, we made sure that when the reset signal is asserted we would only reset the accumulate register and once this change was made we did not face any issues while compiling, testing or synthesizing our code. 
+
+
+Summary
+
+
+Every minor issue that the team encountered in the design process was resolved quickly and no issues persist anymore. The MAC unit, both the non pipelined and pipelined versions are running properly as expected.

@@ -1,0 +1,29 @@
+﻿ESE 507 Part 3 Status Report 
+Team: Kanad Panini Telang and Eoghain Gray
+
+
+
+
+Unlike the other parts, the group had a lot of issues that we had to deal with this time. The team learned a very important lesson and that was to not write everything in the same always_ff and always comb blocks because that initially made debugging very painful. That was the first “problem” that we had. 
+
+
+Some other problems that we had we setting the signal values too soon, for example, we set the values for A_wr_en to zero and B_wr_en to one in our next state logic and as a result of that we ended up not reading the value for the last element of matrix A and started reading the values of elements of matrix B sooner. 
+
+
+Another major issue that we had was that initially we only checked the count to transition from state matrixA to matrixB or matrixB to loaded and as a result of that we ended up transitioning even if we didn’t read the last value because USER_TVALID was never received and as the appropriate count was reached, we transitioned to the next state in some cases  without actually reading the last element. 
+
+
+A minor ignorance from our side was seen while setting the values of the write enable signals in different states. Our write enable signals for the corresponding states were always high. For example, in state matrixB B_wr_en was always high instead of first checking the value of USER_TVALID and USER_TREADY and then setting the value of B_wr_en. 
+
+
+Lastly, there were some synthesis issues where we got latches for some of our signals. These latches were fixed by having default values for all those signals in the always_comb block that these signals were in and that fixed all our synthesis issues. 
+
+
+The following results were achieved for the following input sizes 
+
+
+For INW = 24, M = 5, N = 4, MAXK = 6, the lowest clock period was 0.66ns or 1.515GHz.
+For INW = 12, M = 8, N = 11, MAXK = 9, the lowest clock period was 0.81ns or 1.234GHz.
+
+
+It makes sense that we can achieve a higher clock frequency with smaller matrix dimensions, even if the data stored is larger.

@@ -1,0 +1,28 @@
+﻿ESE507 Project Part 2 Status Report: Output FIFO
+Eoghain Gray, Kanad Panini Telang 
+
+
+Starting out, the group decided to have each member attempt the code on their own, and then discuss what worked and what didn’t after the first version of the program. 
+
+
+Some of the initial mistakes that we made were improper instantiation of the dual memory port which resulted in us getting z at the output of the FIFO. This was because the name of the port did not  match the name of the signal in the instantiation of the dual memory port. The instantiation looked like data_in(data) which when changed to data_in(data_in) helped us to get rid of the z outputs. 
+
+
+There was also an issue of getting x values at the output, which is potentially due to multiple values being assigned at once. Instead of writing in a default state, an else statement was used to provide a value in the case that the if statement wasn’t true. This combined with an incorrect if condition led to the value being updated when it shouldn’t have been. 
+
+
+After initial synthesis, a time loop warning was detected. After trying different things, the warning was resolved by changing the logic for updating read address to check for tail instead of read address itself. 
+
+
+The team tested the system for the following parameter values for OUTW and DEPTH : (48,17), (24,17), (48,34) and the values of both the probabilities were 0 so that they would be assigned random values and we could make sure that they system worked for any random value of the probability.  
+
+
+The following warnings were noticed in the synthesis report. The reason we think these happen is because by default any signal declared as a logic is unsigned but the parameters assume their type based on the value they are given (such as an integer or binary value).
+
+
+Warning:  ./fifo_out.sv:54: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./fifo_out.sv:66: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./fifo_out.sv:76: signed to unsigned conversion occurs. (VER-318)
+
+
+The fastest clock frequency we achieved was when the period was equal to 0.76ns, or 1.31GHz. When we tried 0.75ns, the timing slack was not met.
